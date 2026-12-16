@@ -59,6 +59,12 @@
       "valor": 93678,
       "fuente": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_10.pdf",
       "sha256": "39ec77dcde1d727824a42bc9b0d70088ec0048bfa3dbd82528a7c43d1324bcc1"
+    },
+    {
+      "mes": "2026-11",
+      "valor": 94006,
+      "fuente": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_11.pdf",
+      "sha256": "6646449924e10cb1a41382cf44221f5016890c04f866a96957c93c8b71c10066"
     }
   ]
 }
