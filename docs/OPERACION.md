@@ -10,7 +10,7 @@ python scripts/00_orquestador.py
 python scripts/00_orquestador.py --actualizar
 ```
 
-`00_orquestador.py` invoca en orden `01_descargar_fuentes.py`, `02_actualizar_excel.py`, `03_generar_html.py` y `04_validar.py`. Si falla cualquiera, no se ejecutan los pasos posteriores.
+`00_orquestador.py` invoca en orden `01_descargar_fuentes.py`, `02_actualizar_excel.py`, `02b_actualizar_incidencias.py`, `03_generar_html.py` y `04_validar.py`. Si falla cualquiera, no se ejecutan los pasos posteriores.
 
 ## Origen de datos
 
@@ -25,9 +25,9 @@ Los nuevos valores publicados de la CBA deben contrastarse con el cuadro oficial
 
 ## GitHub Actions
 
-Habilitar `Settings > Pages > Source: GitHub Actions`, configurar permisos de lectura/escritura para Actions y ejecutar el workflow manualmente antes de activar el calendario. El workflow ejecuta `00_orquestador.py --actualizar`, registra archivos validados y despliega `site`. La acción no actualiza automáticamente montos CBA desde PDF; no atribuirle esa capacidad.
+Habilitar `Settings > Pages > Source: GitHub Actions`, configurar permisos de lectura/escritura para Actions y ejecutar el workflow manualmente antes de activar el calendario. El workflow ejecuta `00_orquestador.py --actualizar`, registra archivos validados y despliega `site`. Las actualizaciones CBA utilizan los PDF validados y su manifiesto.
 
-Si la descarga o las validaciones fallan, no hay despliegue. Revisar los registros, el Excel y las URLs de origen.
+Si falla una actualización, se conserva la edición estable y se evalúa de nuevo antes de publicar. Si esa verificación crítica falla, no hay despliegue. El [registro de auditoría](AUDITORIA.md) documenta fecha, código, cobertura, archivos y reglas; los tres informes se guardan como artefactos de Actions.
 
 ## Informes CBA
 

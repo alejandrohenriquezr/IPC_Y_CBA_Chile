@@ -45,7 +45,22 @@ jobs:
           echo "::warning::El sitio se publicará solo si los datos existentes superan la verificación final. No se declarará una actualización de datos."
           echo "⚠️ Actualización de fuentes no realizada; se conservan los datos previamente validados." >> "$GITHUB_STEP_SUMMARY"
       - name: Verificación final de los datos que se publicarán
-        run: python scripts/04_validar.py
+        shell: bash
+        env:
+          ACTUALIZACION: ${{ steps.actualizar.outcome }}
+        run: |
+          if [ "$ACTUALIZACION" = "success" ]; then
+            python scripts/04_validar.py --modo fuentes_actualizadas
+          else
+            python scripts/04_validar.py --modo fuentes_no_actualizadas
+          fi
+      - name: Guardar registro de auditoría
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-estadistica
+          path: site/auditoria/
+          if-no-files-found: warn
       - name: Guardar artefactos de datos
         uses: actions/upload-artifact@v4
         with:
@@ -61,7 +76,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/ipc_fuente.xlsx data/ipc_cba_actualizado.xlsx data/cba_series.json data/estado_actualizacion.json site/index.html site/datos/ipc_cba_actualizado.xlsx site/datos/estado_actualizacion.json
+          git add data/ipc_fuente.xlsx data/ipc_cba_actualizado.xlsx data/cba_series.json data/estado_actualizacion.json site/index.html site/datos/ipc_cba_actualizado.xlsx site/datos/estado_actualizacion.json site/auditoria/auditoria.html site/auditoria/auditoria.json site/auditoria/auditoria.csv
           if [ -f data/cba_fuentes_validadas.json ]; then git add data/cba_fuentes_validadas.json; fi
           if [ -d data/cba_informes ]; then git add data/cba_informes/*.pdf || true; fi
           if ! git diff --cached --quiet; then

@@ -1,0 +1,37 @@
+name: Auditoría de datos versionados
+on:
+  push:
+    branches:
+      - main
+      - 'validacion-auditoria-*'
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/auditoria.yml'
+      - '.github/workflows/actualizar-publicar.yml'
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/**'
+permissions:
+  contents: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regresiones existentes y nuevas
+        run: python -m unittest discover -s tests -v
+      - name: Auditar los datos existentes sin redescargas
+        run: python scripts/04_validar.py --modo datos_versionados
+      - name: Guardar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-estadistica
+          path: site/auditoria/
+          if-no-files-found: error
