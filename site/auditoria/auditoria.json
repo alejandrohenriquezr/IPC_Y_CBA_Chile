@@ -1,10 +1,10 @@
 {
   "esquema": 1,
-  "ejecucion_id": "2f767b67-827b-463a-bafc-0e2f120a8456",
-  "inicio_utc": "2026-12-24T14:10:17+00:00",
-  "fin_utc": "2026-12-24T14:10:20+00:00",
-  "version_codigo": "e5a0b7f8442f63faac110bd0b27caab099dfff02",
-  "modo": "datos_versionados",
+  "ejecucion_id": "ba50aed8-4a26-4d3f-850b-27210a35451c",
+  "inicio_utc": "2026-12-24T19:35:21+00:00",
+  "fin_utc": "2026-12-24T19:35:25+00:00",
+  "version_codigo": "8aeee9addd983ef3ec154d9a6d420929cecdc60f",
+  "modo": "fuentes_actualizadas",
   "publicacion_habilitada": true,
   "resumen": {
     "aprobado": 15,
@@ -109,7 +109,7 @@
       "descripcion": "Estado de actualización y copias de descarga pública",
       "severidad": "critica",
       "resultado": "aprobado",
-      "detalle": "Cobertura y copias coincidentes; datos generados 2026-12-23T19:38:51+00:00"
+      "detalle": "Cobertura y copias coincidentes; datos generados 2026-12-24T19:35:17+00:00"
     },
     {
       "regla": "TRZ-01",
@@ -123,7 +123,7 @@
       "descripcion": "Circunstancia de actualización de fuentes",
       "severidad": "advertencia",
       "resultado": "aprobado",
-      "detalle": "Comprobación de datos existentes; no hubo descarga"
+      "detalle": "Procesamiento de actualización superado"
     }
   ],
   "archivos": [
@@ -237,7 +237,7 @@
       "rol": "salida",
       "procedencia": "Procesamiento IPC–CBA",
       "bytes": 324,
-      "sha256": "b0f8faec11db468006a6ca3ad568c33eafedfb97d5d02824cddc3380c17b5bde"
+      "sha256": "d7faabad69f66e0ef00816d13b8b35e6ee3f8eebaa891706d5f5e073ceb16af1"
     },
     {
       "archivo": "site/index.html",
@@ -258,7 +258,7 @@
       "rol": "salida",
       "procedencia": "Procesamiento IPC–CBA",
       "bytes": 324,
-      "sha256": "b0f8faec11db468006a6ca3ad568c33eafedfb97d5d02824cddc3380c17b5bde"
+      "sha256": "d7faabad69f66e0ef00816d13b8b35e6ee3f8eebaa891706d5f5e073ceb16af1"
     }
   ]
 }
