@@ -1,0 +1,264 @@
+{
+  "esquema": 1,
+  "ejecucion_id": "0fe6b7ca-806c-4f8d-9952-5f9b39f4cf72",
+  "inicio_utc": "2026-12-24T14:08:00+00:00",
+  "fin_utc": "2026-12-24T14:08:03+00:00",
+  "version_codigo": "2234a7c900d36535a5cb5e84362847133890d421",
+  "modo": "datos_versionados",
+  "publicacion_habilitada": true,
+  "resumen": {
+    "aprobado": 15,
+    "advertencia": 0,
+    "error": 0
+  },
+  "cobertura": {
+    "ipc_categorias": 613,
+    "ipc_primer_mes": "2024-01",
+    "ipc_ultimo_mes": "2026-11",
+    "cierre_maximo_pp": 0.0073728492811682145,
+    "cba_oficial_meses": 11,
+    "cba_estimado_meses": 24
+  },
+  "controles": [
+    {
+      "regla": "EST-01",
+      "descripcion": "Existencia y lectura de hojas analíticas",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "10 hojas leídas; 4 hojas analíticas"
+    },
+    {
+      "regla": "IPC-01",
+      "descripcion": "Cobertura y continuidad mensual del IPC",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "613 categorías, 35 meses: 2024-01 a 2026-11"
+    },
+    {
+      "regla": "IPC-02",
+      "descripcion": "Unicidad de códigos jerárquicos IPC",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "613 códigos únicos"
+    },
+    {
+      "regla": "IPC-03",
+      "descripcion": "Cobertura mínima de correspondencias CBA–IPC",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "60 productos vinculados; mínimo operativo 55"
+    },
+    {
+      "regla": "IPC-04",
+      "descripcion": "Completitud de series y referencia enero de 2024",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "21455 valores finitos; referencia inicial = 0"
+    },
+    {
+      "regla": "IPC-05",
+      "descripcion": "Cobertura de incidencias por categoría y mes",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "21455 registros código–mes"
+    },
+    {
+      "regla": "IPC-06",
+      "descripcion": "Cierre de incidencias frente al IPC general",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "175 contrastes nivel–mes; diferencia máxima 0.00737285 p.p.; tolerancia 0,01"
+    },
+    {
+      "regla": "CBA-01",
+      "descripcion": "Separación, continuidad y valores positivos de los tramos CBA",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "11 meses oficiales y 24 experimentales, sin solapamiento"
+    },
+    {
+      "regla": "CBA-02",
+      "descripcion": "Procedencia y hash de informes ministeriales",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "11 PDF: hash, monto y URL coinciden con manifiesto y libro"
+    },
+    {
+      "regla": "CBA-03",
+      "descripcion": "Identificación de incidencias experimentales",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "2100 registros etiquetados como no oficiales"
+    },
+    {
+      "regla": "PUB-01",
+      "descripcion": "Contrato de presentación del sitio",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "14 elementos verificados"
+    },
+    {
+      "regla": "PUB-02",
+      "descripcion": "Concordancia de IPC y CBA entre Excel, JSON y HTML",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "613 series IPC y 35 meses CBA iguales en fuentes publicadas"
+    },
+    {
+      "regla": "PUB-03",
+      "descripcion": "Estado de actualización y copias de descarga pública",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "Cobertura y copias coincidentes; datos generados 2026-12-23T19:38:51+00:00"
+    },
+    {
+      "regla": "TRZ-01",
+      "descripcion": "Huellas de fuentes y artefactos de salida",
+      "severidad": "critica",
+      "resultado": "aprobado",
+      "detalle": "19 archivos registrados (SHA-256 y tamaño)"
+    },
+    {
+      "regla": "OP-01",
+      "descripcion": "Circunstancia de actualización de fuentes",
+      "severidad": "advertencia",
+      "resultado": "aprobado",
+      "detalle": "Comprobación de datos existentes; no hubo descarga"
+    }
+  ],
+  "archivos": [
+    {
+      "archivo": "data/cba_informes/2026-01.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_01.pdf",
+      "bytes": 403321,
+      "sha256": "25f779644b49e5631e420ea2fe50eddd879fb222812d73e5eb15d471c33c9a83"
+    },
+    {
+      "archivo": "data/cba_informes/2026-02.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_02.pdf",
+      "bytes": 404370,
+      "sha256": "5cd7d20ee8ea7e8058f36c6940421729837cf82c7c8f62f43323095ca36ba319"
+    },
+    {
+      "archivo": "data/cba_informes/2026-03.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_03.pdf",
+      "bytes": 401817,
+      "sha256": "517e6c99becd2489eda101d8e43584fbf4dbe7368873d96d1d64d397d6898575"
+    },
+    {
+      "archivo": "data/cba_informes/2026-04.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_04.pdf",
+      "bytes": 1397536,
+      "sha256": "cde9b3d5d225697b6d9f6a7cff02f04691dfab12116d49b5462309a7c3410667"
+    },
+    {
+      "archivo": "data/cba_informes/2026-05.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_05.pdf",
+      "bytes": 1717616,
+      "sha256": "f47a0252fe5f7a3f717571f082fc61d3bd7b0372600daa66cd0458e0bf633ba3"
+    },
+    {
+      "archivo": "data/cba_informes/2026-06.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_06.pdf",
+      "bytes": 1740203,
+      "sha256": "63d9e7be4c3e0637663c909d691af7c32e5120e8c920fd38b0a39154280ed35c"
+    },
+    {
+      "archivo": "data/cba_informes/2026-07.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_07.pdf",
+      "bytes": 1757848,
+      "sha256": "d2c78bb4d620db4b948a941cf11039a792dc869f87ed0b75178b8849928411f3"
+    },
+    {
+      "archivo": "data/cba_informes/2026-08.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_08.pdf",
+      "bytes": 1785124,
+      "sha256": "8aa887897dae07d195493679c8f63f6c6c6075395a995cd42921508a5f2b8313"
+    },
+    {
+      "archivo": "data/cba_informes/2026-09.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_09.pdf",
+      "bytes": 489282,
+      "sha256": "7ef70bb56d876dd2402888390db7b60b259d8b21f51804fe22ec1de157cc28cf"
+    },
+    {
+      "archivo": "data/cba_informes/2026-10.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_10.pdf",
+      "bytes": 492481,
+      "sha256": "39ec77dcde1d727824a42bc9b0d70088ec0048bfa3dbd82528a7c43d1324bcc1"
+    },
+    {
+      "archivo": "data/cba_informes/2026-11.pdf",
+      "rol": "fuente",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_11.pdf",
+      "bytes": 590532,
+      "sha256": "6646449924e10cb1a41382cf44221f5016890c04f866a96957c93c8b71c10066"
+    },
+    {
+      "archivo": "data/ipc_fuente.xlsx",
+      "rol": "fuente",
+      "procedencia": "https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/cuadros-estadisticos/base-anual-2023_100/series-de-tiempo/ipc-xls.xlsx",
+      "bytes": 1348928,
+      "sha256": "94504bf4a3caec6c6c4b49cd09d2aa903b702f8a563c7c86dd6ac02ec1ba7307"
+    },
+    {
+      "archivo": "data/cba_fuentes_validadas.json",
+      "rol": "manifiesto",
+      "procedencia": "https://observatorio.ministeriodesarrollosocial.gob.cl/nueva-serie-cba-2026",
+      "bytes": 3037,
+      "sha256": "d7a3a4393dca2185bf03d45f26bd1d4666c0a7d5b953ec5d26a0811ce3a3b57b"
+    },
+    {
+      "archivo": "data/ipc_cba_actualizado.xlsx",
+      "rol": "salida",
+      "procedencia": "Procesamiento IPC–CBA",
+      "bytes": 1408204,
+      "sha256": "efe4795064e998a68dd15e7fe3b8479f6a40e36834469cfa0bc070c6f0f55cde"
+    },
+    {
+      "archivo": "data/cba_series.json",
+      "rol": "salida",
+      "procedencia": "Procesamiento IPC–CBA",
+      "bytes": 1153,
+      "sha256": "8251a8892347596d93ae427ba66605f14a7248653b2313ac1d4bc5450bebf807"
+    },
+    {
+      "archivo": "data/estado_actualizacion.json",
+      "rol": "salida",
+      "procedencia": "Procesamiento IPC–CBA",
+      "bytes": 324,
+      "sha256": "b0f8faec11db468006a6ca3ad568c33eafedfb97d5d02824cddc3380c17b5bde"
+    },
+    {
+      "archivo": "site/index.html",
+      "rol": "salida",
+      "procedencia": "Procesamiento IPC–CBA",
+      "bytes": 962277,
+      "sha256": "72ef154d9e8610352269541894eab0532840a74305140c8e4ba1bfe5e0940bfb"
+    },
+    {
+      "archivo": "site/datos/ipc_cba_actualizado.xlsx",
+      "rol": "salida",
+      "procedencia": "Procesamiento IPC–CBA",
+      "bytes": 1408204,
+      "sha256": "efe4795064e998a68dd15e7fe3b8479f6a40e36834469cfa0bc070c6f0f55cde"
+    },
+    {
+      "archivo": "site/datos/estado_actualizacion.json",
+      "rol": "salida",
+      "procedencia": "Procesamiento IPC–CBA",
+      "bytes": 324,
+      "sha256": "b0f8faec11db468006a6ca3ad568c33eafedfb97d5d02824cddc3380c17b5bde"
+    }
+  ]
+}

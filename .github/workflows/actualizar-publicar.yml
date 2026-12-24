@@ -59,7 +59,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: auditoria-estadistica
-          path: site/auditoria/
+          path: |
+            site/auditoria/
+            auditoria-intentos/
           if-no-files-found: warn
       - name: Guardar artefactos de datos
         uses: actions/upload-artifact@v4
