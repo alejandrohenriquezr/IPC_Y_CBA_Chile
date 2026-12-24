@@ -1,9 +1,9 @@
 {
   "esquema": 1,
-  "ejecucion_id": "0fe6b7ca-806c-4f8d-9952-5f9b39f4cf72",
-  "inicio_utc": "2026-12-24T14:08:00+00:00",
-  "fin_utc": "2026-12-24T14:08:03+00:00",
-  "version_codigo": "2234a7c900d36535a5cb5e84362847133890d421",
+  "ejecucion_id": "2f767b67-827b-463a-bafc-0e2f120a8456",
+  "inicio_utc": "2026-12-24T14:10:17+00:00",
+  "fin_utc": "2026-12-24T14:10:20+00:00",
+  "version_codigo": "e5a0b7f8442f63faac110bd0b27caab099dfff02",
   "modo": "datos_versionados",
   "publicacion_habilitada": true,
   "resumen": {
