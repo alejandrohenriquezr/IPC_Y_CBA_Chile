@@ -2,18 +2,38 @@
 
 **Autor:** Alejandro Henríquez  
 **Contacto:** [alejandro.henriquezr@hotmail.com](mailto:alejandro.henriquezr@hotmail.com)  
-**Perfil profesional:** [LinkedIn](https://www.linkedin.com/in/alejandro-henríquez-rodríguez-baab18358)  
+**Perfil profesional:** [LinkedIn](https://www.linkedin.com/in/alejandrohenriquezrodriguez/)  
 **Versión:** 1.0.0
 
-Visualización de la **Canasta Básica de Alimentos (CBA, metodología 2024)** y de los índices de precios al consumidor (IPC, base anual 2023=100).
+## Objetivo y alcance
+
+Analizar la evolución del costo de la **Canasta Básica de Alimentos (CBA, metodología 2024)** y la variación de precios del **IPC, base anual 2023=100**, identificando qué categorías de consumo explican los mayores cambios. El problema estadístico es integrar cifras monetarias, índices, incidencias y correspondencias entre clasificaciones sin confundir medidas oficiales con aproximaciones propias.
+
+[Consulta el sitio interactivo](https://alejandrohenriquezr.github.io/IPC_Y_CBA_Chile/) · [Metodología](docs/METODOLOGIA.md) · [Correspondencias](docs/CORRESPONDENCIAS.md) · [Estado de actualización](data/estado_actualizacion.json)
+
+| Datos | Fuente y tratamiento |
+|---|---|
+| CBA oficial | [Observatorio Social del Ministerio de Desarrollo Social y Familia](https://observatorio.ministeriodesarrollosocial.gob.cl/nueva-serie-cba-2026); montos del Cuadro 1 de los informes mensuales de la metodología 2024. |
+| IPC | [INE, series base anual 2023=100](https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/cuadros-estadisticos/base-anual-2023_100/series-de-tiempo/ipc-xls.xlsx); índices, ponderaciones e incidencias por código jerárquico. |
+| Composición CBA | Anexo 6.2 de la metodología ministerial; correspondencias analíticas con productos IPC, documentadas por separado. |
+
+**Flujo de procesamiento:** descarga y extracción de fuentes → actualización del Excel único → cálculo de variaciones, incidencias y contribuciones → HTML estático interactivo → validación → publicación en GitHub Pages.
+
+**Controles de calidad:** unicidad de códigos, cobertura de series e incidencias, referencia enero de 2024 igual a cero, cierre de incidencias calculadas por nivel frente al IPC general (tolerancia 0,01 p.p.), procedencia ministerial por mes y separación de tramos oficiales/estimados. La ejecución usa staging y evita promover datos que no superen las comprobaciones.
+
+**Evidencia de ejecución:** el [workflow del 23-12-2026](https://github.com/alejandrohenriquezr/IPC_Y_CBA_Chile/actions/runs/51420907977) registró éxito en pruebas de fórmulas, descarga/procesamiento/validación, verificación final y despliegue. El [estado versionado](data/estado_actualizacion.json) de esa edición registra 613 categorías IPC, enero de 2024 a noviembre de 2026, 11 meses oficiales de CBA y 24 meses estimados. Para conocer la edición vigente, consultar ese archivo, no extrapolar el último mes.
+
+**Competencias demostradas:** integración de fuentes estadísticas oficiales, clasificación y gobernanza de datos, trazabilidad y auditoría de transformaciones, análisis de precios y costos, automatización con Python y control de calidad previo a publicación, comunicación mediante visualizaciones interactivas.
+
+Proyecto independiente de análisis y visualización; no constituye una publicación oficial del INE o del Ministerio.
 
 ## Abrir las visualizaciones
 
-- [Visualización para GitHub Pages](site/index.html) (tras habilitar Pages: `https://alejandrohenriquezr.github.io/IPC_Y_CBA_Chile/`).
+- [Visualización publicada en GitHub Pages](https://alejandrohenriquezr.github.io/IPC_Y_CBA_Chile/) ([archivo HTML](site/index.html)).
 - [Libro analítico actualizado](data/ipc_cba_actualizado.xlsx).
 - [Composición y correspondencias](data/ipc_cba_actualizado.xlsx), hojas `CBA 2024` y `Correspondencias`.
 
-La vista monetaria distingue **valores monetarios oficiales CBA** (enero–agosto de 2026 en el conjunto de datos incluido) y **estimación retrospectiva experimental** (enero 2024–diciembre 2025). La segunda presenta el ranking por variación acumulada desde enero de 2024 de los productos IPC vinculados analíticamente a la CBA. No se suman los índices por producto para construir el valor oficial.
+La vista monetaria distingue **valores monetarios oficiales CBA** (desde enero de 2026 hasta el último mes oficial registrado en el [estado de actualización](data/estado_actualizacion.json)) y **estimación retrospectiva experimental** (enero 2024–diciembre 2025). La segunda presenta el ranking por variación acumulada desde enero de 2024 de los productos IPC vinculados analíticamente a la CBA. No se suman los índices por producto para construir el valor oficial.
 
 **Advertencia metodológica:** la estimación retrospectiva inicial usa solamente el IPC de la división 1, debido a que no se ha incorporado la serie y ponderadores operativos del deflactor oficial compuesto, que además incluye alimentos consumidos fuera del hogar. **No es una serie oficial ni una aplicación íntegra de la metodología del Ministerio.** Véase [metodología](docs/METODOLOGIA.md).
 
@@ -34,10 +54,21 @@ La vista monetaria distingue **valores monetarios oficiales CBA** (enero–agost
 
 ## Puesta en marcha
 
+Con Python 3.12, desde la raíz del repositorio (sin descargar nuevamente las fuentes):
+
+```bash
+python -m pip install -r requirements-actions.txt
+python -m unittest discover -s tests -v
+python scripts/00_orquestador.py
+python scripts/04_validar.py
+```
+
+Para consultar fuentes actuales, ejecutar `python scripts/00_orquestador.py --actualizar`.
+
 1. Mantener el contenido del repositorio, incluidos `.github/workflows` y la carpeta `site`.
 2. En **Settings > Pages > Build and deployment**, seleccionar **Source: GitHub Actions**.
 3. En **Settings > Actions > General**, autorizar al workflow para escribir en el repositorio si corresponde y permitir la publicación Pages.
-4. Ejecutar **Actions > Actualizar IPC, CBA y publicar Pages > Run workflow**. Si cambia el formato de los PDF oficiales, el proceso se detiene y se aplica el procedimiento de contingencia descrito en [operación](docs/OPERACION.md).
+4. Ejecutar **Actions > Validar y publicar CBA–IPC > Run workflow**. Si cambia el formato de los PDF oficiales, el proceso se detiene y se aplica el procedimiento de contingencia descrito en [operación](docs/OPERACION.md).
 5. Verificar `https://alejandrohenriquezr.github.io/IPC_Y_CBA_Chile/` y comparar contra la tabla `data/cba_series.json`.
 
 La publicación requiere verificar los datos y la extracción de los informes mensuales. Ante fallas de extracción, se conserva la última versión validada.
@@ -55,7 +86,7 @@ La visualización monetaria identifica los informes de la CBA del Ministerio de 
 
 ## Licencias y atribución
 
-Este repositorio no contiene un archivo de licencia de software. En ausencia de una licencia explícita, no debe presumirse autorización de redistribución o modificación. Los datos y publicaciones originales mantienen las condiciones de uso de sus instituciones emisoras.
+El [archivo LICENSE](LICENSE) contiene Apache License 2.0, aplicable al código y documentación de elaboración propia según el [NOTICE](NOTICE). Los datos y publicaciones de terceros mantienen sus condiciones de uso; ver [licencias de datos](docs/LICENCIAS_DATOS.md).
 
 ## Visualización CBA en pesos y variaciones
 
@@ -63,7 +94,7 @@ La vista CBA dispone de selector **Valor ($) / Variación acumulada (%)** y per�
 
 ## Secuencia de ejecución y fuente única de datos
 
-`python scripts/00_orquestador.py` utiliza los archivos locales. Con `--actualizar` descarga el Excel oficial del IPC. El orden es: `01_descargar_fuentes.py`, `02_actualizar_excel.py`, `03_generar_html.py`, `04_validar.py`. El sitio `site/index.html` se regenera desde `site/plantilla.html` y las hojas **IPC series** y **CBA valores** del libro `data/ipc_cba_actualizado.xlsx`. No se editan datos directamente en el HTML ni en archivos JSON.
+`python scripts/00_orquestador.py` utiliza los archivos locales. Con `--actualizar` descarga el Excel oficial del IPC. El orden es: `01_descargar_fuentes.py`, `02_actualizar_excel.py`, `02b_actualizar_incidencias.py`, `03_generar_html.py`, `04_validar.py`. El sitio `site/index.html` se regenera desde `site/plantilla.html` y las hojas **IPC series** y **CBA valores** del libro `data/ipc_cba_actualizado.xlsx`. No se editan datos directamente en el HTML ni en archivos JSON.
 
 La hoja **CBA valores** contiene las cifras oficiales contrastadas con sus documentos de origen y el tramo experimental calculado. Los importes oficiales nuevos se recuperan y contrastan desde los PDF ministeriales mediante el extractor. Si la comprobación no es inequívoca, se detiene la actualización. Se detiene ante fallas de estructura o series incompletas. `data/cba_series.json` es un resultado derivado, no una segunda fuente de verdad. La hoja **IPC series** conserva la asignación `CBA=1` para los productos homologados; se revisa ante modificaciones de clasificación.
 
@@ -71,7 +102,7 @@ La hoja **CBA valores** contiene las cifras oficiales contrastadas con sus docum
 
 La ejecución `python scripts/00_orquestador.py --actualizar` comprueba la fuente IPC y consulta el catálogo del [Observatorio Social](https://observatorio.ministeriodesarrollosocial.gob.cl/nueva-serie-cba-2026). Los informes identificados se descargan y validan como documentos de la metodología 2024. Se extrae exclusivamente la fila `CBA` del Cuadro 1 (página impresa 5, quinta página del PDF) y se contrasta el período y el monto cuando exista repetición narrativa. El valor se registra en `CBA valores`, con URL del informe; los PDF y su manifiesto se conservan como respaldo.
 
-Si el informe cambia de estructura, hay discrepancia con el histórico, el IPC aún no cubre el mes de la CBA o falla una fuente, **el proceso interrumpe la publicación**. Los datos oficiales existentes no se reemplazan por estimaciones. El modo sin `--actualizar` utiliza los datos y fuentes locales sin efectuar consultas externas.
+Si el informe cambia de estructura, hay discrepancia con el histórico, el IPC aún no cubre el mes de la CBA o falla una fuente, **el orquestador interrumpe la actualización**. El workflow puede publicar el corte anterior únicamente si supera una nueva validación final y deja constancia de que la actualización no se realizó. Los datos oficiales existentes no se reemplazan por estimaciones. El modo sin `--actualizar` utiliza los datos y fuentes locales sin efectuar consultas externas.
 
 La comprobación de la extracción debe realizarse al incorporar un nuevo formato de informe; la detección automatizada no constituye verificación editorial independiente.
 
@@ -85,7 +116,7 @@ El modo «Productos vinculados a la CBA» fija el nivel Producto y oculta los co
 
 ## Versión 1.0: validación y publicación
 
-El orquestador usa una copia temporal; si descarga, extracción, transformación o validación falla, no promueve nuevos archivos locales. Las series IPC se identifican por sus códigos jerárquicos oficiales, no por glosas. La publicación Pages se ejecuta en un trabajo separado, solo tras superar la construcción y las pruebas. Consultar [validación de la versión 1.0](docs/VALIDACION_1_0.md).
+El orquestador usa una copia temporal; si descarga, extracción, transformación o validación falla, no promueve nuevos archivos locales. Las series IPC se identifican por sus códigos jerárquicos oficiales, no por glosas. La publicación Pages se ejecuta en un trabajo separado, solo tras superar la construcción y las pruebas. El workflow se activa manualmente y según el horario entre lunes y viernes definido en el YAML. Consultar [validación de la versión 1.0](docs/VALIDACION_1_0.md).
 
 ### Cobertura y estado de actualización
 
@@ -102,7 +133,7 @@ La navegación utiliza los códigos jerárquicos contenidos en `data/ipc_cba_act
 El ranking permite consultar **variaciones (%)** o **incidencias/contribuciones
 (puntos porcentuales)**. En el universo IPC completo se usan las incidencias
 publicadas por el INE para el mes, el acumulado anual y doce meses. La
-incidencia oficial desde enero de 2024 no está disponible en los datos usados.
+incidencia desde enero de 2024 es un cálculo propio, no una serie oficial publicada directamente por el INE.
 
 En el universo de productos CBA se representa una **contribución experimental
 al cambio de costo del subtotal de componentes homologados**. No corresponde
