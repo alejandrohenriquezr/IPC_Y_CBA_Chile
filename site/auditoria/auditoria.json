@@ -1,9 +1,9 @@
 {
   "esquema": 1,
-  "ejecucion_id": "6542b57d-674b-410a-b145-8bbde9d46695",
-  "inicio_utc": "2026-12-28T23:26:29+00:00",
-  "fin_utc": "2026-12-28T23:26:32+00:00",
-  "version_codigo": "cf0c7f251bfa0aff4db7890bc53c2f70404e0ce6",
+  "ejecucion_id": "8139b8db-77c9-47fe-9096-2ab2ad13e456",
+  "inicio_utc": "2026-12-29T20:51:48+00:00",
+  "fin_utc": "2026-12-29T20:51:51+00:00",
+  "version_codigo": "252695be05639fec488bb4a691711180d78ec922",
   "modo": "fuentes_actualizadas",
   "publicacion_habilitada": true,
   "resumen": {
@@ -109,7 +109,7 @@
       "descripcion": "Estado de actualización y copias de descarga pública",
       "severidad": "critica",
       "resultado": "aprobado",
-      "detalle": "Cobertura y copias coincidentes; datos generados 2026-12-28T23:26:26+00:00"
+      "detalle": "Cobertura y copias coincidentes; datos generados 2026-12-29T20:51:45+00:00"
     },
     {
       "regla": "TRZ-01",
@@ -237,7 +237,7 @@
       "rol": "salida",
       "procedencia": "Procesamiento IPC–CBA",
       "bytes": 324,
-      "sha256": "c12a9b494026b3b3a01548bf65d34377adcccc725c0e3b1095da9694baeceb15"
+      "sha256": "ed269e84868467b2049bcfc16988184722ddeceb5313cb79930c1c708a78e8fa"
     },
     {
       "archivo": "site/index.html",
@@ -258,7 +258,7 @@
       "rol": "salida",
       "procedencia": "Procesamiento IPC–CBA",
       "bytes": 324,
-      "sha256": "c12a9b494026b3b3a01548bf65d34377adcccc725c0e3b1095da9694baeceb15"
+      "sha256": "ed269e84868467b2049bcfc16988184722ddeceb5313cb79930c1c708a78e8fa"
     }
   ]
 }
